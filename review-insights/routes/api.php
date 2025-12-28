@@ -38,8 +38,17 @@ Route::prefix('v1')->middleware('auth:sanctum')->group(function () {
     // Auth endpoints
     Route::post('/auth/logout', [\App\Http\Controllers\Api\V1\AuthController::class, 'logout']);
 
-    // Reviews endpoints (will be implemented in Phase 5)
-    // Embeddings endpoints (will be implemented in Phase 8)
-    // Insights endpoints (will be implemented in Phase 6 and 9)
+    // Reviews endpoints
+    Route::get('/reviews', [\App\Http\Controllers\Api\V1\ReviewController::class, 'index']);
+    Route::post('/reviews', [\App\Http\Controllers\Api\V1\ReviewController::class, 'store']);
+    Route::get('/reviews/{id}', [\App\Http\Controllers\Api\V1\ReviewController::class, 'show']);
+    Route::post('/reviews/search', [\App\Http\Controllers\Api\V1\ReviewController::class, 'search']);
+    // Embeddings endpoints
+    Route::get('/embeddings', [\App\Http\Controllers\Api\V1\EmbeddingController::class, 'index']);
+    Route::put('/embeddings/{id}', [\App\Http\Controllers\Api\V1\EmbeddingController::class, 'update']);
+    Route::post('/embeddings/regenerate', [\App\Http\Controllers\Api\V1\EmbeddingController::class, 'regenerate']);
+    // Insights endpoints
+    Route::post('/insights/generate', [\App\Http\Controllers\Api\V1\InsightController::class, 'generate']);
+    Route::post('/insights/generate/stream', [\App\Http\Controllers\Api\V1\InsightController::class, 'generateStream']);
 });
 
