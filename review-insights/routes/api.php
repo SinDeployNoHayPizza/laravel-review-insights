@@ -14,15 +14,10 @@ use Illuminate\Support\Facades\Route;
 */
 
 // Health check (public)
-Route::get('/v1/health', function () {
-    return response()->json([
-        'status' => 'ok',
-        'timestamp' => now()->toIso8601String(),
-    ]);
-});
+Route::get('/v1/health', [\App\Http\Controllers\Api\V1\HealthController::class, 'check']);
 
 // Public endpoints (no authentication required)
-Route::prefix('v1/public')->group(function () {
+Route::prefix('v1/public')->middleware('throttle:60,1')->group(function () {
     Route::post('/analyze', [\App\Http\Controllers\Api\V1\PublicAnalysisController::class, 'analyze']);
     Route::post('/analyze/stream', [\App\Http\Controllers\Api\V1\PublicAnalysisController::class, 'analyzeStream']);
 });
@@ -34,7 +29,7 @@ Route::prefix('v1/auth')->group(function () {
 });
 
 // Authenticated endpoints
-Route::prefix('v1')->middleware('auth:sanctum')->group(function () {
+Route::prefix('v1')->middleware(['auth:sanctum', 'throttle:120,1'])->group(function () {
     // Auth endpoints
     Route::post('/auth/logout', [\App\Http\Controllers\Api\V1\AuthController::class, 'logout']);
 
@@ -47,8 +42,13 @@ Route::prefix('v1')->middleware('auth:sanctum')->group(function () {
     Route::get('/embeddings', [\App\Http\Controllers\Api\V1\EmbeddingController::class, 'index']);
     Route::put('/embeddings/{id}', [\App\Http\Controllers\Api\V1\EmbeddingController::class, 'update']);
     Route::post('/embeddings/regenerate', [\App\Http\Controllers\Api\V1\EmbeddingController::class, 'regenerate']);
-    // Insights endpoints
-    Route::post('/insights/generate', [\App\Http\Controllers\Api\V1\InsightController::class, 'generate']);
-    Route::post('/insights/generate/stream', [\App\Http\Controllers\Api\V1\InsightController::class, 'generateStream']);
+    // Insights endpoints (with stricter rate limiting for AI operations)
+    Route::get('/insights', [\App\Http\Controllers\Api\V1\InsightController::class, 'index']);
+    Route::get('/insights/{id}', [\App\Http\Controllers\Api\V1\InsightController::class, 'show']);
+    Route::get('/insights/summary', [\App\Http\Controllers\Api\V1\InsightController::class, 'summary']);
+    Route::middleware('throttle:30,1')->group(function () {
+        Route::post('/insights/generate', [\App\Http\Controllers\Api\V1\InsightController::class, 'generate']);
+        Route::post('/insights/generate/stream', [\App\Http\Controllers\Api\V1\InsightController::class, 'generateStream']);
+    });
 });
 
