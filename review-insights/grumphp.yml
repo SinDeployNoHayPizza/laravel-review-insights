@@ -1,0 +1,18 @@
+grumphp:
+    tasks:
+        phpcsfixer:
+            enabled: true
+            config: .php-cs-fixer.php
+        phpstan:
+            enabled: true
+            level: 5
+            memory_limit: 1G
+        phpunit:
+            enabled: true
+            config_file: phpunit.xml
+        composer:
+            enabled: true
+            no_dev: false
+            no_scripts: false
+            with_dependencies: false
+

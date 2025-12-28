@@ -45,4 +45,12 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    /**
+     * Get the businesses for the user.
+     */
+    public function businesses(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Business::class);
+    }
 }
