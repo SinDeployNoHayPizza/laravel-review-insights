@@ -263,4 +263,3 @@ Antes de considerar la tarea completada, verifica:
 - Siempre referenciar los documentos de contexto
 - Pedir clarificación si hay ambigüedades
 - Implementar de forma atómica y testeable
-

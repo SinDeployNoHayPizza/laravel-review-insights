@@ -45,7 +45,7 @@ class InsightEvaluator
         $insight = Insight::updateOrCreate(
             ['review_id' => $review->id],
             array_merge($parsed, [
-                'model' => config('agents.insight.model', 'gemini-2.0-flash'),
+                'model' => config('agents.insight.model', 'gemini-2.5-flash-lite'),
                 'provider' => 'gemini',
             ])
         );
@@ -200,10 +200,11 @@ Respond in JSON format:
         return Insight::updateOrCreate(
             ['review_id' => $review->id],
             array_merge($cachedData, [
-                'model' => config('agents.insight.model', 'gemini-2.0-flash'),
+                'model' => config('agents.insight.model', 'gemini-2.5-flash-lite'),
                 'provider' => 'gemini',
             ])
         );
     }
 }
+
 

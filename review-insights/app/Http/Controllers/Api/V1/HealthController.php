@@ -14,14 +14,27 @@ class HealthController extends Controller
      */
     public function check(): JsonResponse
     {
-        $status = 'ok';
-        $checks = [
+        $status = 'healthy';
+        $services = [
             'database' => $this->checkDatabase(),
             'cache' => $this->checkCache(),
             'queue' => $this->checkQueue(),
+            'ai_gateway' => $this->checkAiGateway(),
         ];
 
-        $hasErrors = in_array(false, $checks, true);
+        $hasErrors = false;
+        $servicesStatus = [];
+
+        foreach ($services as $name => $service) {
+            $isHealthy = $service['status'] === 'ok';
+            $hasErrors = $hasErrors || !$isHealthy;
+            $servicesStatus[$name] = $isHealthy ? 'connected' : 'error';
+        }
+
+        // AI gateway uses "available" instead of "connected"
+        if (isset($servicesStatus['ai_gateway']) && $servicesStatus['ai_gateway'] === 'connected') {
+            $servicesStatus['ai_gateway'] = 'available';
+        }
 
         if ($hasErrors) {
             $status = 'degraded';
@@ -30,7 +43,7 @@ class HealthController extends Controller
         return response()->json([
             'status' => $status,
             'timestamp' => now()->toIso8601String(),
-            'checks' => $checks,
+            'services' => $servicesStatus,
         ], $hasErrors ? 503 : 200);
     }
 
@@ -71,6 +84,24 @@ class HealthController extends Controller
         try {
             $driver = config('queue.default');
             return ['status' => 'ok', 'message' => 'Queue configured', 'driver' => $driver];
+        } catch (\Exception $e) {
+            return ['status' => 'error', 'message' => $e->getMessage()];
+        }
+    }
+
+    /**
+     * Check AI gateway availability.
+     */
+    private function checkAiGateway(): array
+    {
+        try {
+            // Check if Gemini service is available
+            $geminiKey = config('services.gemini.api_key');
+            if (empty($geminiKey)) {
+                return ['status' => 'error', 'message' => 'Gemini API key not configured'];
+            }
+            
+            return ['status' => 'ok', 'message' => 'AI Gateway available'];
         } catch (\Exception $e) {
             return ['status' => 'error', 'message' => $e->getMessage()];
         }

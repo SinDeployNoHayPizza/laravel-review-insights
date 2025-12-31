@@ -23,6 +23,7 @@ class AnalyzeRequest extends FormRequest
     {
         return [
             'text' => ['required', 'string', 'min:10', 'max:5000'],
+            'rating' => ['required', 'integer', 'min:1', 'max:5'],
         ];
     }
 }

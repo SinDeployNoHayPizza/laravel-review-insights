@@ -7,11 +7,13 @@ Este directorio contiene toda la documentación estructurada para el desarrollo 
 Estos archivos deben leerse antes de comenzar cualquier tarea:
 
 1. **[Agents.MD](./Agents.MD)** - Define los 3 agentes de IA del sistema:
+
    - Agent ReviewCollector
    - Agent EmbeddingGenerator
    - Agent InsightEvaluator
 
 2. **[BUSINESS_RULES.MD](./BUSINESS_RULES.MD)** - Reglas de negocio organizadas por categorías:
+
    - BR-AUTH-XXX: Autenticación y autorización
    - BR-REV-XXX: Reglas de reviews
    - BR-AI-XXX: Reglas de procesamiento con IA
@@ -24,6 +26,7 @@ Estos archivos deben leerse antes de comenzar cualquier tarea:
    - BR-BIZ-XXX: Reglas de negocio específicas
 
 3. **[ARCHITECTURE.MD](./ARCHITECTURE.MD)** - Arquitectura completa del sistema:
+
    - Stack tecnológico
    - Estructura del proyecto
    - Modelos de datos
@@ -41,6 +44,7 @@ Estos archivos deben leerse antes de comenzar cualquier tarea:
 ## 📖 Documentación de Uso
 
 5. **[API_USAGE_EXAMPLES.MD](./API_USAGE_EXAMPLES.MD)** - Ejemplos prácticos:
+
    - Ejemplos con curl
    - Configuraciones para Postman
    - Todos los endpoints documentados
@@ -65,6 +69,7 @@ Para cada tarea específica, crea archivos siguiendo estas plantillas:
 Para una tarea específica (ej: `PHASE_2_AUTH`):
 
 1. Copia las plantillas:
+
    ```bash
    cp TASK_TEMPLATE_FILES.MD PHASE_2_AUTH_FILES.MD
    cp TASK_TEMPLATE_PLAN.MD PHASE_2_AUTH_PLAN.MD
@@ -80,14 +85,16 @@ Para una tarea específica (ej: `PHASE_2_AUTH`):
 ### Para Desarrolladores
 
 1. **Antes de comenzar una tarea**:
+
    - Lee Agents.MD, BUSINESS_RULES.MD, ARCHITECTURE.MD
    - Revisa EXECUTION_PLAN.MD para ver la fase actual
-   - Crea archivos TASK_ID_* para la tarea
+   - Crea archivos TASK*ID*\* para la tarea
 
 2. **Durante el desarrollo**:
+
    - Sigue las reglas de BUSINESS_RULES.MD
    - Respeta la arquitectura en ARCHITECTURE.MD
-   - Actualiza los archivos TASK_ID_* según progreso
+   - Actualiza los archivos TASK*ID*\* según progreso
    - Escribe tests según BR-QUAL-001
 
 3. **Antes de commitear**:
@@ -98,18 +105,20 @@ Para una tarea específica (ej: `PHASE_2_AUTH`):
 ### Para Agentes IA
 
 1. **Usa el prompt template**:
+
    - Copia el contenido de AGENT_PROMPT_TEMPLATE.MD
    - Agrega la tarea específica
    - Incluye referencias a los documentos relevantes
 
 2. **Referencia los documentos**:
+
    - Siempre menciona qué reglas de BUSINESS_RULES.MD aplican
    - Verifica que sigues ARCHITECTURE.MD
    - Consulta Agents.MD para agentes involucrados
 
 3. **Sigue el plan**:
    - Revisa EXECUTION_PLAN.MD para contexto
-   - Usa archivos TASK_ID_* si existen para la tarea
+   - Usa archivos TASK*ID*\* si existen para la tarea
 
 ## 📚 Referencias Externas
 
@@ -128,5 +137,4 @@ Esta documentación está diseñada para:
 ---
 
 **Nota**: Esta documentación debe actualizarse según evoluciona el proyecto. Mantén los documentos sincronizados con el código.
-
 

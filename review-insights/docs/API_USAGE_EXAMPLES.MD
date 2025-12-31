@@ -151,3 +151,4 @@ curl -X POST http://localhost/api/v1/public/analyze \
 curl -X GET http://localhost/api/v1/health
 ```
 
+

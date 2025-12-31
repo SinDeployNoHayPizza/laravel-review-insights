@@ -49,6 +49,66 @@ Route::prefix('v1')->middleware(['auth:sanctum', 'throttle:120,1'])->group(funct
     Route::middleware('throttle:30,1')->group(function () {
         Route::post('/insights/generate', [\App\Http\Controllers\Api\V1\InsightController::class, 'generate']);
         Route::post('/insights/generate/stream', [\App\Http\Controllers\Api\V1\InsightController::class, 'generateStream']);
-    });
+});
+
+// MCP (Model Context Protocol) endpoint
+Route::post('/mcp/demo', function (\Illuminate\Http\Request $request) {
+    // Basic MCP protocol implementation
+    $server = new \App\Mcp\Servers\DemoServer();
+    
+    $data = $request->json();
+    
+    // Handle different MCP methods
+    switch ($data['method'] ?? '') {
+        case 'initialize':
+            return response()->json([
+                'jsonrpc' => '2.0',
+                'id' => $data['id'] ?? null,
+                'result' => [
+                    'protocolVersion' => '2024-11-05',
+                    'capabilities' => [
+                        'tools' => [
+                            'listChanged' => false
+                        ]
+                    ],
+                    'serverInfo' => [
+                        'name' => $server->name,
+                        'version' => $server->version
+                    ]
+                ]
+            ]);
+            
+        case 'tools/list':
+            return response()->json([
+                'jsonrpc' => '2.0',
+                'id' => $data['id'] ?? null,
+                'result' => [
+                    'tools' => $server->getTools()
+                ]
+            ]);
+            
+        case 'tools/call':
+            $toolName = $data['params']['name'] ?? '';
+            $arguments = $data['params']['arguments'] ?? [];
+            
+            $result = $server->executeTool($toolName, $arguments);
+            
+            return response()->json([
+                'jsonrpc' => '2.0',
+                'id' => $data['id'] ?? null,
+                'result' => $result
+            ]);
+            
+        default:
+            return response()->json([
+                'jsonrpc' => '2.0',
+                'id' => $data['id'] ?? null,
+                'error' => [
+                    'code' => -32601,
+                    'message' => 'Method not found'
+                ]
+            ]);
+    }
+})->name('mcp.demo');
 });
 

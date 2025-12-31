@@ -13,6 +13,7 @@ Este documento define los agentes de IA que forman parte del sistema Review Insi
 **Responsabilidad**: Recolectar, validar y almacenar reviews de usuarios.
 
 **Funciones Principales**:
+
 - Validar formato y contenido de reviews entrantes
 - Normalizar datos de reviews (texto, calificación, metadata)
 - Asociar reviews con negocios y usuarios
@@ -20,6 +21,7 @@ Este documento define los agentes de IA que forman parte del sistema Review Insi
 - Almacenar reviews en base de datos
 
 **Inputs**:
+
 - Texto de review
 - Calificación (1-5 estrellas)
 - Metadata opcional (fecha, autor, etc.)
@@ -27,16 +29,19 @@ Este documento define los agentes de IA que forman parte del sistema Review Insi
 - ID de usuario (si está autenticado)
 
 **Outputs**:
+
 - Review almacenado con ID
 - Estado de procesamiento
 - Errores de validación (si aplica)
 
 **Integraciones**:
+
 - Base de datos (PostgreSQL)
 - Queue system (Laravel Queues)
 - Agent Embedding Generator (trigger)
 
 **Endpoints Relacionados**:
+
 - `POST /v1/reviews` (autenticado)
 - `GET /v1/reviews` (autenticado)
 - `GET /v1/reviews/{id}` (autenticado)
@@ -48,6 +53,7 @@ Este documento define los agentes de IA que forman parte del sistema Review Insi
 **Responsabilidad**: Generar embeddings vectoriales de reviews usando modelos de IA.
 
 **Funciones Principales**:
+
 - Convertir texto de review a vector de embeddings
 - Gestionar múltiples proveedores de IA (OpenAI, Gemini, etc.)
 - Almacenar embeddings en base de datos
@@ -55,26 +61,31 @@ Este documento define los agentes de IA que forman parte del sistema Review Insi
 - Optimizar uso de tokens y costos
 
 **Inputs**:
+
 - Texto de review
 - Proveedor de IA preferido (opcional)
 - Modelo específico (opcional)
 
 **Outputs**:
+
 - Vector de embeddings (array numérico)
 - Metadata del modelo usado
 - Timestamp de generación
 
 **Integraciones**:
+
 - Google Gemini Laravel (`google-gemini-php/laravel`)
 - Base de datos (PostgreSQL)
 - Agent Review Collector (trigger)
 - Agent Insight Evaluator (datos)
 
 **Modelo Usado**:
+
 - Google Gemini: `text-embedding-004` (768 dimensiones)
 - Acceso mediante: `Gemini::embeddingModel('text-embedding-004')`
 
 **Endpoints Relacionados**:
+
 - `POST /v1/public/analyze` (público, síncrono)
 - `POST /v1/public/analyze/stream` (público, streaming)
 - `GET /v1/embeddings` (autenticado)
@@ -82,6 +93,7 @@ Este documento define los agentes de IA que forman parte del sistema Review Insi
 - `POST /v1/embeddings/regenerate` (autenticado)
 
 **Notas de Implementación**:
+
 - Los embeddings deben ser normalizados para comparación
 - Cachear embeddings de textos idénticos
 - Procesar en background para reviews almacenados
@@ -94,6 +106,7 @@ Este documento define los agentes de IA que forman parte del sistema Review Insi
 **Responsabilidad**: Analizar reviews y generar insights estructurados (sentimiento, temas, resúmenes).
 
 **Funciones Principales**:
+
 - Clasificar sentimiento (positivo/negativo/neutral)
 - Extraer temas y categorías relevantes
 - Generar resúmenes ejecutivos
@@ -101,11 +114,13 @@ Este documento define los agentes de IA que forman parte del sistema Review Insi
 - Calcular métricas agregadas
 
 **Inputs**:
+
 - Review(s) a analizar
 - Embeddings asociados (opcional, para contexto)
 - Configuración de análisis (profundidad, temas específicos)
 
 **Outputs**:
+
 - Clasificación de sentimiento con score de confianza
 - Lista de temas/categorías identificados
 - Resumen ejecutivo (texto)
@@ -113,17 +128,20 @@ Este documento define los agentes de IA que forman parte del sistema Review Insi
 - Timestamp de análisis
 
 **Integraciones**:
+
 - Google Gemini Laravel (`google-gemini-php/laravel`)
 - Base de datos (PostgreSQL)
 - Agent Embedding Generator (contexto)
 - Agent Review Collector (datos)
 
 **Modelos Usados**:
+
 - Google Gemini: `gemini-2.0-flash` (default, rápido y económico)
 - Google Gemini: `gemini-2.5-pro` (para análisis más complejos)
 - Acceso mediante: `Gemini::generativeModel('gemini-2.0-flash')`
 
 **Endpoints Relacionados**:
+
 - `POST /v1/insights/generate` (autenticado, síncrono)
 - `POST /v1/insights/generate/stream` (autenticado, streaming)
 - `GET /v1/insights` (autenticado)
@@ -131,6 +149,7 @@ Este documento define los agentes de IA que forman parte del sistema Review Insi
 - `GET /v1/insights/summary` (autenticado, resumen ejecutivo)
 
 **Estructura de Insights**:
+
 ```json
 {
   "sentiment": {
@@ -154,6 +173,7 @@ Este documento define los agentes de IA que forman parte del sistema Review Insi
 ```
 
 **Notas de Implementación**:
+
 - Soportar análisis de review individual o batch
 - Generar insights incrementales (no regenerar todo)
 - Cachear insights para reviews sin cambios
@@ -166,11 +186,13 @@ Este documento define los agentes de IA que forman parte del sistema Review Insi
 ### Flujo Completo de un Review
 
 1. **Review Collector** recibe review
+
    - Valida y normaliza datos
    - Almacena en BD
    - Dispara job asíncrono
 
 2. **Embedding Generator** (asíncrono)
+
    - Genera embedding del texto
    - Almacena embedding asociado al review
 
@@ -263,4 +285,3 @@ Cada agente debe tener tests unitarios que cubran:
 - [ARCHITECTURE.MD](./ARCHITECTURE.MD) - Arquitectura del sistema
 - [BUSINESS_RULES.MD](./BUSINESS_RULES.MD) - Reglas de negocio
 - [EXECUTION_PLAN.MD](./EXECUTION_PLAN.MD) - Plan de ejecución
-

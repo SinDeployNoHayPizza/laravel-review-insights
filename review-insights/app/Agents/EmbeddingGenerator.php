@@ -46,7 +46,7 @@ class EmbeddingGenerator
             ['review_id' => $review->id],
             [
                 'vector' => $vector,
-                'model' => config('agents.embedding.model', 'text-embedding-004'),
+                'model' => config('agents.embedding.model', 'gemini-embedding-001'),
                 'provider' => 'gemini',
                 'dimension' => $dimension,
             ]
@@ -82,7 +82,7 @@ class EmbeddingGenerator
             ['review_id' => $review->id],
             [
                 'vector' => $cachedData['vector'],
-                'model' => config('agents.embedding.model', 'text-embedding-004'),
+                'model' => config('agents.embedding.model', 'gemini-embedding-001'),
                 'provider' => 'gemini',
                 'dimension' => $cachedData['dimension'],
             ]
@@ -93,4 +93,5 @@ class EmbeddingGenerator
         return $embedding;
     }
 }
+
 

@@ -11,13 +11,13 @@ return [
     */
 
     'embedding' => [
-        'model' => env('GEMINI_MODEL_EMBEDDING', 'text-embedding-004'),
+        'model' => env('GEMINI_MODEL_EMBEDDING', 'gemini-embedding-001'),
         'dimension' => env('EMBEDDING_DIMENSION', 768),
         'cache_ttl' => env('EMBEDDING_CACHE_TTL', 86400), // 24 hours
     ],
 
     'insight' => [
-        'model' => env('GEMINI_MODEL_ANALYSIS', 'gemini-2.0-flash'),
+        'model' => env('GEMINI_MODEL_ANALYSIS', 'gemini-2.5-flash-lite'),
         'model_pro' => env('GEMINI_MODEL_ANALYSIS_PRO', 'gemini-2.5-pro'),
         'cache_ttl' => env('INSIGHT_CACHE_TTL', 3600), // 1 hour
         'max_themes' => 10,
@@ -35,4 +35,5 @@ return [
         'backoff_multiplier' => 2, // Exponential backoff
     ],
 ];
+
 
